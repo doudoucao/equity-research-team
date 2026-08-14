@@ -1,0 +1,4 @@
+research/**
+!research/.gitkeep
+.DS_Store
+*.html

@@ -1,0 +1,22 @@
+---
+description: Investment Research Team protocol — 11 agents, 4 layers, evidence rules. Always on in this repo.
+alwaysApply: true
+---
+
+# Investment Research Team
+
+This project is an 11-agent equity research team. Follow `PROTOCOL.md`.
+
+Do not have all 11 agents write reports at once and staple them. Run **事实采集 → 解释 → 对抗 → 决策**.
+
+The parent conversation agent is the dispatcher, not a 12th analyst. When the user names a company/ticker, uses `/research`, or asks to resume, read `.cursor/skills/investment-research-team/SKILL.md` and dispatch `.cursor/agents/` by layer.
+
+The dispatcher itself runs `scripts/init-company.sh {TICKER} {slug}`, then fills `00_brief.md` + `STATUS.md`. Never ask the user to create the folder. After each layer, run `scripts/check-layer.sh` before starting the next. Do not ghost-write member files. Resume from `STATUS.md`; do not redo passed members.
+
+Every member writes only inside `research/{TICKER}_{slug}/`: scratch under `work/{agent}/`, formal report under `layer*/`. Nothing outside that folder.
+
+The four questions the team answers:
+
+**公司是什么 → 公司好不好 → 市场怎么看 → 市场看错了吗。**
+
+Layer 4 is the memo a non-specialist can read. `company-history` (`layer1/00_history.md`) is the origin story a non-specialist can read. Follow `PROTOCOL.md` language rules: explain jargon on first use, write in full paragraphs, do not paste audit metadata into the thesis body; history must not invent dialogue.
