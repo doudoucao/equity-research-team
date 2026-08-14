@@ -1,0 +1,5 @@
+{
+  "name": "Equity Research Team",
+  "user": "ubuntu",
+  "install": "sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck && chmod +x scripts/*.sh"
+}
